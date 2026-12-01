@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T00:43:37+00:00",
+  "generated_at": "2026-12-01T08:42:51+00:00",
   "method": "Independent public ATS API and GitHub Pages checks; no private accounts accessed",
   "automation": "read-only; does not email, apply, or attest human approval",
   "summary": {
@@ -98,7 +98,7 @@
       },
       "employer_needs": {
         "state": "review",
-        "reason": "Needs evidence is 21 days old, outside the 14-day confirmation window",
+        "reason": "Needs evidence is 22 days old, outside the 14-day confirmation window",
         "url": ""
       },
       "local_build": {
@@ -136,7 +136,7 @@
       },
       "employer_needs": {
         "state": "review",
-        "reason": "Needs evidence is 21 days old, outside the 14-day confirmation window",
+        "reason": "Needs evidence is 22 days old, outside the 14-day confirmation window",
         "url": ""
       },
       "local_build": {
