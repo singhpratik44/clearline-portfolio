@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carry your APERTURE maze into MakeCode Arcade</title>
+  <style>
+    :root{font:16px/1.5 system-ui;color:#e8f2ff;background:#0c1422}*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:24px}a{color:#91f5ca}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05}.panel{background:#152238;border:1px solid #344761;border-radius:16px;padding:18px;margin:16px 0}textarea{width:100%;background:#09111d;color:#e8f2ff;border:1px solid #56718e;border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,monospace}button,.button{display:inline-flex;background:#91f5ca;color:#102b28;border:0;border-radius:10px;padding:11px 14px;font-weight:800;text-decoration:none;cursor:pointer}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.status{min-height:1.5em;font-weight:700}.boundary{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.boundary div{background:#1d2d48;border-radius:12px;padding:14px}code{color:#ffd17a}
+  </style>
+</head>
+<body><main>
+  <p><a href="../../game-creator/">← Back to Game Creator</a></p>
+  <h1>Carry your maze into MakeCode Arcade</h1>
+  <p>Keep your layout and rule choice, then rebuild the game using MakeCode’s own tiles, sprites, controls, scoring, and ending.</p>
+  <section class="panel">
+    <label for="share"><strong>1. Paste your Game Creator share link</strong></label>
+    <textarea id="share" rows="4" placeholder="https://…/game-creator/#level=…"></textarea>
+    <div class="buttons"><button id="generate">Generate MakeCode JavaScript</button></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="panel">
+    <label for="code"><strong>2. Copy this into a new MakeCode Arcade JavaScript project</strong></label>
+    <textarea id="code" rows="20" spellcheck="false" readonly></textarea>
+    <div class="buttons"><button id="copy">Copy code</button><a class="button" href="https://arcade.makecode.com/" target="_blank" rel="noopener noreferrer">Open MakeCode Arcade</a></div>
+  </section>
+  <section class="panel">
+    <h2>What moves—and what you rebuild</h2>
+    <div class="boundary"><div><strong>Transferred</strong><p>The level title, exact 10×10 arrangement of open tiles, walls, coins and finish, the start at row 1/column 1, and the collect-all-coins rule.</p></div><div><strong>Rebuilt in MakeCode</strong><p>Artwork, controller behavior, wall collision, score display, ending, sound and any story. Coach conversations, saved reflections and Game Creator browser state do not transfer.</p></div></div>
+  </section>
+  <section class="panel">
+    <h2>Predict → play once → decide</h2>
+    <ol><li>Before playing, predict whether the finish will work before every coin is collected.</li><li>Play once with <code>REQUIRE_ALL_COINS = true</code>.</li><li>Choose: keep that rule, change it to <code>false</code>, or move one tile in Game Creator and regenerate.</li><li>Write one sentence: “I kept/changed ___ because ___ happened in my playtest.”</li></ol>
+    <p>No name, email, exact age, photo, or other private detail is needed.</p>
+  </section>
+  <p>Official references: <a href="https://arcade.makecode.com/reference/tiles/" target="_blank" rel="noopener noreferrer">Tiles</a> · <a href="https://arcade.makecode.com/reference/controller/move-sprite" target="_blank" rel="noopener noreferrer">moveSprite</a> · <a href="https://arcade.makecode.com/reference/scene/on-overlap-tile" target="_blank" rel="noopener noreferrer">onOverlapTile</a> · <a href="https://arcade.makecode.com/ide-tour" target="_blank" rel="noopener noreferrer">Arcade editor</a></p>
+</main><script src="bridge.js"></script><script>
+const share=document.getElementById("share"),code=document.getElementById("code"),status=document.getElementById("status");
+document.getElementById("generate").onclick=()=>{try{code.value=ApertureMakeCodeBridge.makeCodeSource(share.value);status.textContent="Ready. The generated project preserves this level’s 100 tiles."}catch(error){code.value="";status.textContent=error.message}};
+document.getElementById("copy").onclick=async()=>{if(!code.value){status.textContent="Generate the code first.";return}try{await navigator.clipboard.writeText(code.value);status.textContent="Code copied. Open MakeCode, switch to JavaScript, replace the starter code, and run."}catch{status.textContent="Clipboard access is unavailable. Select the code and copy it manually."}};
+</script></body></html>
